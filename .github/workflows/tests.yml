@@ -136,6 +136,9 @@ jobs:
       - name: Host guests
         if: ${{ !cancelled() && steps.services.outcome == 'success' }}
         run: npm run test:host-guests
+      - name: Event blocks
+        if: ${{ !cancelled() && steps.services.outcome == 'success' }}
+        run: npm run test:event-blocks
       - name: Host events
         if: ${{ !cancelled() && steps.services.outcome == 'success' }}
         run: npm run test:host-events
